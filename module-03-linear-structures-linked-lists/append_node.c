@@ -16,7 +16,7 @@ append_node *create_node(int data)
 {
     append_node *new_node = (append_node *)malloc((sizeof(append_node)));
     new_node->data = data;
-    new_node->next_node = NULL;
+    new_node->next_node = nullptr;
     return new_node;
 }
 
@@ -31,7 +31,7 @@ append_node *create_node(int data)
 append_node *prepend_node(append_node *head, int data)
 {
     append_node *new_node = create_node(data);
-    if (head == NULL)
+    if (head == nullptr)
     {
         return new_node;
     }
@@ -51,15 +51,15 @@ append_node *adding_least_postion_in_node(append_node *head, int append_data)
 {
     append_node *current = head;
 
-    if (head == NULL)
+    if (head == nullptr)
     {
         printf(" node is empty:");
-        return NULL;
+        return nullptr;
     }
 
-    while (current != NULL)
+    while (current != nullptr)
     {
-        if (current->next_node == NULL)
+        if (current->next_node == nullptr)
         {
             current->next_node = create_node(append_data);
             return head;
@@ -78,7 +78,7 @@ int main(void)
     printf("%i\n", new->next_node->data);
     printf("***\n");
     append_node *se = adding_least_postion_in_node(new, 4);
-    while (se != NULL)
+    while (se != nullptr)
     {
         printf("%i\n", se->data);
         se = se->next_node;

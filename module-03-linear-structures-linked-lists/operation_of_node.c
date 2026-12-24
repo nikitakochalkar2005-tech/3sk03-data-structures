@@ -21,13 +21,13 @@ typedef struct operation_of_node
 operation_of_node *create_node(int data)
 {
     operation_of_node *new_node = (operation_of_node *)malloc(sizeof(operation_of_node));
-    if (new_node == NULL)
+    if (new_node == nullptr)
     {
         fprintf(stderr, "Memory allocation failed\n");
         exit(EXIT_FAILURE);
     }
     new_node->data = data;
-    new_node->next = NULL;
+    new_node->next = nullptr;
     return new_node;
 }
 /**
@@ -38,13 +38,13 @@ operation_of_node *create_node(int data)
 
 void display_node_data(operation_of_node *head)
 {
-    if (head == NULL)
+    if (head == nullptr)
     {
         printf("node is empty:\n");
         return;
     }
     operation_of_node *current = head;
-    while (current != NULL)
+    while (current != nullptr)
     {
         printf("%i\n", current->data);
         current = current->next;
@@ -71,12 +71,12 @@ operation_of_node *prepend_head_node(operation_of_node *head, int data)
 operation_of_node *append_node(operation_of_node *head, int data)
 {
     operation_of_node *new_node = create_node(data);
-    if (head == NULL)
+    if (head == nullptr)
     {
         return new_node;
     }
     operation_of_node *temp = head;
-    while (temp->next != NULL)
+    while (temp->next != nullptr)
     {
         temp = temp->next;
     }
@@ -94,9 +94,9 @@ operation_of_node *delete_node(operation_of_node *head, int key)
 {
     operation_of_node *temp = head;
 
-    if (head == NULL)
+    if (head == nullptr)
     {
-        return NULL;
+        return nullptr;
     }
     if (head->data == key)
     {

@@ -17,7 +17,7 @@ node *create_node(int data)
 {
     node *node_create = (node *)malloc(sizeof(node *));
     node_create->data = data;
-    node_create->next_node = NULL;
+    node_create->next_node = nullptr;
     return node_create;
 }
 /**
@@ -30,7 +30,7 @@ node *prepend_node(node *head, int data)
 {
     node *new_node = create_node(data);
 
-    if (head == NULL)
+    if (head == nullptr)
     {
         return new_node;
     }
@@ -49,11 +49,11 @@ node *append_node(node *head, int data)
 {
     node *new_node = create_node(data);
     node *current = head;
-    if (head == NULL)
+    if (head == nullptr)
     {
         return new_node;
     }
-    while (current->next_node != NULL)
+    while (current->next_node != nullptr)
     {
         current = current->next_node;
     }
@@ -71,11 +71,11 @@ node *insertion_node(node *head, int data, int postion)
 {
     node *new_node = create_node(data);
     node *current = head;
-    for (int index = 1; index < postion - 1 && current != NULL; index++)
+    for (int index = 1; index < postion - 1 && current != nullptr; index++)
     {
         current = current->next_node;
     }
-    if (current == NULL)
+    if (current == nullptr)
     {
         printf("position invalid");
         return head;

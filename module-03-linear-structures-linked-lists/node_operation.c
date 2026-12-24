@@ -17,13 +17,13 @@ typedef struct node_operation
 node_operation *create_node(int data)
 {
     node_operation *new_node = (node_operation *)malloc(sizeof(node_operation));
-    if (new_node == NULL)
+    if (new_node == nullptr)
     {
         fprintf(stderr, "memory allocation failed\n");
         exit(EXIT_FAILURE);
     }
     new_node->data = data;
-    new_node->next = NULL;
+    new_node->next = nullptr;
     return new_node;
 }
 
@@ -38,11 +38,11 @@ node_operation *append_node(node_operation *head, int data)
 {
     node_operation *new_node = create_node(data);
     node_operation *current = head;
-    if (head == NULL)
+    if (head == nullptr)
     {
         return new_node;
     }
-    while (current->next != NULL)
+    while (current->next != nullptr)
     {
         current = current->next;
     }
@@ -59,10 +59,10 @@ node_operation *append_node(node_operation *head, int data)
 node_operation *delete_node(node_operation *head, int position)
 {
     node_operation *current = head;
-    if (head == NULL)
+    if (head == nullptr)
     {
         printf("node is empty:\n");
-        return NULL;
+        return nullptr;
     }
     if (position == 1)
     {
@@ -70,11 +70,11 @@ node_operation *delete_node(node_operation *head, int position)
         free(current);
         return head;
     }
-    for (int index = 1; index < position - 1 && current != NULL; index++)
+    for (int index = 1; index < position - 1 && current != nullptr; index++)
     {
         current = current->next;
     }
-    if (current == NULL || current->next == NULL)
+    if (current == nullptr || current->next == nullptr)
     {
         printf(" position is out of bound:\n");
         return head;
@@ -95,7 +95,7 @@ node_operation *delete_node(node_operation *head, int position)
 node_operation *prepend_node(node_operation *head, int data)
 {
     node_operation *new_node = create_node(data);
-    if (head == NULL)
+    if (head == nullptr)
     {
         return new_node;
     }
@@ -113,7 +113,7 @@ node_operation *insert_a_node(node_operation *head, int data, int position)
 {
     node_operation *new_node = create_node(data);
     node_operation *current = head;
-    if (head == NULL)
+    if (head == nullptr)
     {
         return new_node;
     }
@@ -123,11 +123,11 @@ node_operation *insert_a_node(node_operation *head, int data, int position)
         head = new_node;
         return new_node;
     }
-    for (int index = 1; index < position - 1 && current != NULL; index++)
+    for (int index = 1; index < position - 1 && current != nullptr; index++)
     {
         current = current->next;
     }
-    if (current == NULL)
+    if (current == nullptr)
     {
         printf("postion is out of bound:\n");
         free(new_node);
@@ -142,7 +142,7 @@ node_operation *insert_a_node(node_operation *head, int data, int position)
 void print_list(node_operation *head)
 {
     node_operation *current = head;
-    while (current != NULL)
+    while (current != nullptr)
     {
         printf("%d -> ", current->data);
         current = current->next;
@@ -152,7 +152,7 @@ void print_list(node_operation *head)
 
 void free_list(node_operation *head)
 {
-    while (head != NULL)
+    while (head != nullptr)
     {
         node_operation *next = head->next;
         free(head);
@@ -162,7 +162,7 @@ void free_list(node_operation *head)
 
 int main(void)
 {
-    node_operation *head = NULL;
+    node_operation *head = nullptr;
 
     head = append_node(head, 10);
     head = append_node(head, 20);

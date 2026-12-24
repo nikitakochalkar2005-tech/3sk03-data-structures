@@ -16,13 +16,13 @@ typedef struct prepend
 node *create_node(int data)
 {
     node *new_node = (node *)malloc(sizeof(node));
-    if (new_node == NULL)
+    if (new_node == nullptr)
     {
         fprintf(stderr, "memory allocation failed\n");
         exit(EXIT_FAILURE);
     }
     new_node->data = data;
-    new_node->next_node = NULL;
+    new_node->next_node = nullptr;
     return new_node;
 }
 
@@ -34,7 +34,7 @@ node *create_node(int data)
 node *add_first_position(int data, node *head)
 {
     node *new_node = create_node(data);
-    if (head == NULL)
+    if (head == nullptr)
     {
         return new_node;
     }
@@ -46,7 +46,7 @@ int main(void)
 {
     int total_data;
     int new_data;
-    node *head = NULL;
+    node *head = nullptr;
 
     printf("enter a total data for adding in a node:\n");
     if (scanf("%d", &total_data) != 1 || total_data < 0)
@@ -69,14 +69,14 @@ int main(void)
 
     printf("\nFinal Linked List: ");
     node *current = head;
-    while (current != NULL)
+    while (current != nullptr)
     {
         printf("%d -> ", current->data);
         current = current->next_node;
     }
     printf("NULL\n");
 
-    while (head != NULL)
+    while (head != nullptr)
     {
         node *next = head->next_node;
         free(head);
